@@ -1,6 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import Header from "../../../components/Header";
 import { COLOR } from "../../../constants/color";
 
 const HomeScreen = () => {
@@ -14,6 +15,7 @@ const HomeScreen = () => {
 
   return (
     <LinearGradient colors={[COLOR.background, COLOR.backgroundLight]} style={{ flex: 1 }}>
+      <Header />
       <View style={styles.container}>
         <Text>Hello, World!</Text>
 
