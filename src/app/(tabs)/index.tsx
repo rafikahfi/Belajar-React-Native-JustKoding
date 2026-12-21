@@ -1,22 +1,39 @@
 import axios from "axios";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 import Header from "../../../components/Header";
+import RecipeItem from "../../../components/RecipeItem";
 import { COLOR } from "../../../constants/color";
+
+export interface recipeData {
+  id: number;
+  name: string;
+  cookTimeMinutes: number;
+  image: string;
+}
 
 const HomeScreen = () => {
   // Random Number
   const setRandomNum = Math.floor(Math.random() * 30) + 1;
 
+  const [randomRecipe, setRandomRecipe] = useState<recipeData[]>([]);
   const [recipes, setRecipes] = useState<Record<string, any>>({});
   const getRecipes = async () => {
     const recipe = await axios.get(`https://dummyjson.com/recipes/${setRandomNum}`);
     setRecipes(recipe.data);
   };
 
+  const getRandomRecipes = async () => {
+    const { data } = await axios.get(
+      `https://dummyjson.com/recipes?limit=10&skip=${setRandomNum}&select=id,name,image,cookTimeMinutes`,
+    );
+    setRandomRecipe(data.recipes);
+  };
+
   useEffect(() => {
     getRecipes();
+    getRandomRecipes();
   }, []);
 
   return (
@@ -40,6 +57,16 @@ const HomeScreen = () => {
           </View>
         </View>
         <Text style={styles.randomText}>Random Recipe</Text>
+        <FlatList
+          data={randomRecipe}
+          renderItem={({ item }) => (
+            <RecipeItem id={item.id} name={item.name} cookTimeMinutes={item.cookTimeMinutes} image={item.image} />
+          )}
+          keyExtractor={(item) => item.id.toString()}
+          horizontal
+          contentContainerStyle={{ gap: 8 }}
+          style={{ marginTop: 10 }}
+        />
       </View>
     </LinearGradient>
   );
