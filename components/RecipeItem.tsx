@@ -12,8 +12,12 @@ const RecipeItem: FC<recipeData> = ({ id, name, cookTimeMinutes, image }) => {
         <Image source={{ uri: image }} style={styles.image} />
       </View>
       <View style={styles.content}>
-        <Text style={styles.name}>{name}</Text>
-        <Text style={styles.time}>{cookTimeMinutes} Minutes</Text>
+        <Text style={styles.name} numberOfLines={2}>
+          {name}
+        </Text>
+        <Text style={styles.time} numberOfLines={1}>
+          {cookTimeMinutes} Minutes
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -27,14 +31,16 @@ const cardWidth = (width - 48) / 2;
 const styles = StyleSheet.create({
   container: {
     width: cardWidth,
+    minHeight: 230,
     backgroundColor: COLOR.Active,
     borderRadius: 16,
-    marginBottom: 16,
+    overflow: "hidden",
     elevation: 4,
   },
 
   imageContainer: {
-    height: 140,
+    width: "100%",
+    height: 125,
   },
 
   image: {
@@ -43,7 +49,9 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    padding: 12,
+    flex: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
 
   name: {
@@ -55,6 +63,7 @@ const styles = StyleSheet.create({
   },
 
   time: {
+    fontSize: 14,
     color: COLOR.white,
   },
 });

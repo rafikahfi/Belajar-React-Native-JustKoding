@@ -64,7 +64,9 @@ const HomeScreen = () => {
           )}
           keyExtractor={(item) => item.id.toString()}
           horizontal
-          contentContainerStyle={{ gap: 8 }}
+          nestedScrollEnabled
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
           style={{ marginTop: 10 }}
         />
       </View>
@@ -80,12 +82,13 @@ const styles = StyleSheet.create({
   },
   imageFull: {
     width: "100%",
-    height: 400,
+    height: 320,
     borderRadius: 25,
     elevation: 15,
   },
   card: {
     position: "relative",
+    marginHorizontal: 16,
     marginBottom: 20,
     borderRadius: 12,
   },
@@ -93,6 +96,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 5,
     left: 16,
+    right: 16,
   },
   title: {
     fontSize: 24,
