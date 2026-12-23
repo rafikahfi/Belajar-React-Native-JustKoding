@@ -81,6 +81,24 @@ const DetailRecipe = () => {
                 ))}
             </View>
           </View>
+          {/* Instructions */}
+          <View style={styles.sectionContainer}>
+            <View style={styles.sectionTitleRow}>
+              <Ionicons name="list" color={COLOR.Active} size={16} />
+              <Text style={styles.titleSection}>Instructions</Text>
+            </View>
+            <View style={styles.ingredientsGrid}>
+              {recipe.instructions &&
+                recipe.instructions.map((instruction: any, index: number) => (
+                  <View key={index} style={styles.ingredientsCard}>
+                    <View style={styles.ingredientsNumberContainer}>
+                      <Text style={styles.ingredientsNumber}>{index + 1}</Text>
+                    </View>
+                    <Text style={styles.ingredientsText}>{instruction}</Text>
+                  </View>
+                ))}
+            </View>
+          </View>
         </View>
       </ScrollView>
     </LinearGradient>
