@@ -20,7 +20,7 @@ const DetailRecipe = () => {
   }, []);
   return (
     <LinearGradient colors={[COLOR.background, COLOR.backgroundLight]} style={{ flex: 1 }}>
-      <Header />
+      <Header btnback={true} />
       <ScrollView>
         {/* Image */}
         <View style={styles.container}>
@@ -32,13 +32,35 @@ const DetailRecipe = () => {
           </View>
         </View>
         {/* Content */}
-        <View>
+        <View style={styles.containerContent}>
           {/* Stats */}
-          <View>
-            <View>
+          <View style={styles.statsContainer}>
+            <View style={styles.statCard}>
               <Ionicons name="time" size={20} color={COLOR.Active} />
-              <Text>{recipe.cookTimeMinutes}</Text>
-              <Text>Cooking Time (Minutes)</Text>
+              <Text style={styles.statValue}>{recipe.cookTimeMinutes}</Text>
+              <Text style={styles.statLabel}>Cook Time (Minutes)</Text>
+            </View>
+            <View style={styles.statCard}>
+              <Ionicons name="time" size={20} color={COLOR.Active} />
+              <Text style={styles.statValue}>{recipe.prepTimeMinutes}</Text>
+              <Text style={styles.statLabel}>Prep Time (Minutes)</Text>
+            </View>
+            <View style={styles.statCard}>
+              <Ionicons name="people" size={20} color={COLOR.Active} />
+              <Text style={styles.statValue}>{recipe.servings}</Text>
+              <Text style={styles.statLabel}>Servings</Text>
+            </View>
+          </View>
+          <View style={styles.statsContainer}>
+            <View style={styles.statCard}>
+              <Ionicons name="bar-chart" size={20} color={COLOR.Active} />
+              <Text style={styles.statValue}>{recipe.difficulty}</Text>
+              <Text style={styles.statLabel}>Difficulty</Text>
+            </View>
+            <View style={styles.statCard}>
+              <Ionicons name="earth" size={20} color={COLOR.Active} />
+              <Text style={styles.statValue}>{recipe.cuisine}</Text>
+              <Text style={styles.statLabel}>Cuisity</Text>
             </View>
           </View>
         </View>
@@ -79,5 +101,34 @@ const styles = StyleSheet.create({
     textShadowColor: COLOR.primary,
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
+  },
+  containerContent: {
+    backgroundColor: COLOR.background,
+    borderRadius: 30,
+    marginTop: -20,
+    paddingVertical: 40,
+    paddingHorizontal: 16,
+  },
+  statsContainer: {
+    flexDirection: "row",
+    marginBottom: 5,
+  },
+  statCard: {
+    flex: 1,
+    borderRadius: 20,
+    padding: 20,
+    alignItems: "center",
+  },
+  statValue: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: COLOR.Active,
+    marginBottom: 4,
+  },
+  statLabel: {
+    fontSize: 11,
+    fontWeight: "400",
+    color: COLOR.primary,
+    textAlign: "center",
   },
 });
