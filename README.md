@@ -1,56 +1,145 @@
-# Welcome to your Expo app 👋
+# Recipe App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Recipe App** is a mobile application built with React Native and Expo that allows users to explore various recipes, discover random dishes, and view detailed cooking instructions.
 
-## Get started
+The application integrates with the [DummyJSON Recipes API](https://dummyjson.com/docs/recipes) to retrieve recipe information, including images, cooking times, ingredients, instructions, and other recipe details.
 
-1. Install dependencies
+This project was developed as part of my learning journey in React Native, Expo, TypeScript, and mobile application development.
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **React Native** — Building cross-platform mobile user interfaces.
+- **Expo** — Simplifying React Native development and native application tooling.
+- **TypeScript** — Providing static typing and improving code maintainability.
+- **Expo Router** — Managing file-based navigation and dynamic routing.
+- **Axios** — Handling HTTP requests and API integration.
+- **Expo Linear Gradient** — Creating gradient backgrounds.
+- **React Native StyleSheet** — Managing component styling.
+- **Expo Vector Icons** — Providing icons using Ionicons.
+- **DummyJSON API** — Providing recipe data for the application.
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+### 1. Home Screen
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Display a randomly selected featured recipe.
+- Show a collection of random recipes.
+- Display recipe images, names, and cooking times.
+- Navigate to recipe details by selecting a recipe card.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 2. Recipe Screen
 
-## Get a fresh project
+- Display a collection of available recipes in a grid layout.
+- Browse recipe categories through horizontally scrollable tags.
+- Filter recipes based on selected tags.
+- Navigate to the corresponding recipe detail screen.
 
-When you're ready, run:
+### 3. Recipe Detail
 
-```bash
-npm run reset-project
+- Display detailed recipe information.
+- Show recipe images and descriptions.
+- Display cooking time and preparation time.
+- Show serving portions, difficulty levels, and cuisine information.
+- Display ingredients in an organized list.
+- Display cooking instructions in sequential order.
+- Navigate back to the previous screen.
+
+## Navigation Structure
+
+The application uses Expo Router with file-based navigation.
+
+- **Home (`/`)** — Main screen featuring random recipes.
+- **Recipe (`/recipe`)** — Recipe collection and tag-based filtering.
+- **Recipe Detail (`/recipe/[id]`)** — Dynamic route displaying individual recipe details.
+
+## Project Structure
+
+```text
+recipe-app/
+├── assets/
+├── components/
+│   ├── Header.tsx
+│   ├── RecipeItem.tsx
+│   └── TagItem.tsx
+│
+├── constants/
+│   └── color.ts
+│
+├── src/
+│   └── app/
+│       ├── (tabs)/
+│       │   ├── _layout.tsx
+│       │   ├── index.tsx
+│       │   └── recipe.tsx
+│       │
+│       ├── recipe/
+│       │   └── [id].tsx
+│       │
+│       └── _layout.tsx
+│
+├── app.json
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## API Integration
 
-### Other setup steps
+This application uses the DummyJSON Recipes API to retrieve recipe data.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+**API Base URL:**
 
-## Learn more
+`https://dummyjson.com/recipes`
 
-To learn more about developing your project with Expo, look at the following resources:
+The following endpoints are used:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Endpoint             | Description                      |
+| -------------------- | -------------------------------- |
+| `/recipes`           | Retrieve a collection of recipes |
+| `/recipes/{id}`      | Retrieve recipe details by ID    |
+| `/recipes/tags`      | Retrieve available recipe tags   |
+| `/recipes/tag/{tag}` | Filter recipes by tag            |
 
-## Join the community
+API requests are handled using Axios.
 
-Join our community of developers creating universal apps.
+## UI Components
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The application uses reusable components to maintain consistency and simplify UI development.
+
+| Component    | Responsibility                         |
+| ------------ | -------------------------------------- |
+| `Header`     | Application header and back navigation |
+| `RecipeItem` | Displays individual recipe cards       |
+| `TagItem`    | Displays selectable recipe tags        |
+
+## Development Environment
+
+- Node.js
+- npm
+- Visual Studio Code
+- Expo
+- TypeScript
+
+## Learning Objectives
+
+This project explores several fundamental concepts of React Native and Expo development:
+
+- Understanding React Native components and layouts.
+- Building reusable UI components.
+- Managing application state using React Hooks.
+- Implementing navigation with Expo Router.
+- Working with dynamic routes and route parameters.
+- Integrating external REST APIs using Axios.
+- Applying TypeScript interfaces and type definitions.
+- Styling mobile interfaces using React Native StyleSheet.
+- Building cross-platform application interfaces.
+
+## Acknowledgements
+
+- [JustKoding](https://www.youtube.com/@justkoding25) — React Native and Expo learning resources.
+- [Expo Documentation](https://docs.expo.dev/) — Official documentation and development guides.
+- [DummyJSON](https://dummyjson.com/) — Recipe API and sample data.
+
+---
+
+Developed as a personal learning project to explore React Native, Expo, and cross-platform mobile application development.

@@ -11,7 +11,7 @@ const DetailRecipe = () => {
   const { id } = useLocalSearchParams();
   const [recipe, setRecipe] = useState<Record<string, any>>({});
   const getRecipe = async () => {
-    const { data } = await axios.get(`https://dummyjson.com/recipe/${id}`);
+    const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
     setRecipe(data);
   };
 
