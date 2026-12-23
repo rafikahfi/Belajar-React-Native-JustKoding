@@ -20,7 +20,7 @@ const DetailRecipe = () => {
   }, []);
   return (
     <LinearGradient colors={[COLOR.background, COLOR.backgroundLight]} style={{ flex: 1 }}>
-      <Header btnback={true} />
+      <Header btnBack={true} />
       <ScrollView>
         {/* Image */}
         <View style={styles.container}>
@@ -60,7 +60,25 @@ const DetailRecipe = () => {
             <View style={styles.statCard}>
               <Ionicons name="earth" size={20} color={COLOR.Active} />
               <Text style={styles.statValue}>{recipe.cuisine}</Text>
-              <Text style={styles.statLabel}>Cuisity</Text>
+              <Text style={styles.statLabel}>Cuisine</Text>
+            </View>
+          </View>
+          {/* Ingredients */}
+          <View style={styles.sectionContainer}>
+            <View style={styles.sectionTitleRow}>
+              <Ionicons name="list" color={COLOR.Active} size={16} />
+              <Text style={styles.titleSection}>Ingredients</Text>
+            </View>
+            <View style={styles.ingredientsGrid}>
+              {recipe.ingredients &&
+                recipe.ingredients.map((ingredient: any, index: number) => (
+                  <View key={index} style={styles.ingredientsCard}>
+                    <View style={styles.ingredientsNumberContainer}>
+                      <Text style={styles.ingredientsNumber}>{index + 1}</Text>
+                    </View>
+                    <Text style={styles.ingredientsText}>{ingredient}</Text>
+                  </View>
+                ))}
             </View>
           </View>
         </View>
@@ -130,5 +148,55 @@ const styles = StyleSheet.create({
     fontWeight: "400",
     color: COLOR.primary,
     textAlign: "center",
+  },
+
+  sectionContainer: {
+    marginBottom: 32,
+  },
+
+  sectionTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    flex: 1,
+    marginBottom: 16,
+  },
+
+  titleSection: {
+    fontSize: 22,
+    fontWeight: "600",
+    flex: 1,
+  },
+
+  ingredientsGrid: {
+    gap: 12,
+  },
+
+  ingredientsCard: {
+    flexDirection: "row",
+    backgroundColor: COLOR.backgroundLight,
+    padding: 20,
+    borderRadius: 20,
+    gap: 16,
+    alignItems: "center",
+  },
+
+  ingredientsNumberContainer: {
+    width: 28,
+    height: 28,
+    borderRadius: 30,
+    backgroundColor: COLOR.primary,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  ingredientsNumber: {
+    color: COLOR.white,
+  },
+
+  ingredientsText: {
+    fontSize: 16,
+    lineHeight: 22,
+    flex: 1,
   },
 });
